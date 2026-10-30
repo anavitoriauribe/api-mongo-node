@@ -39,7 +39,7 @@ app.delete('/produtos/:id',async(req,res)=>{
     res.json(produto_deletado);
 });
 
-// inicializando o servidor 
+// Inicializando o servidor 
 client.connect()
     .then(()=>{
         console.log('Conexão realizada com sucesso');

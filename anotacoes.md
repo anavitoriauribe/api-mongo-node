@@ -4,7 +4,7 @@ npm install mongodb express +> instala as bibliotecas
 // criar os metodos HTTP
 app.post('/produtos',async(req,res)=>{
     
-});   =>sempre será essa estrutura
+});  =>sempre será essa estrutura
 
 
 
