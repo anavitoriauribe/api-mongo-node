@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AMMA — Meu Perfil</title>
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
+    <link rel="icon" type="image/x-icon" href="./favicon.ico">
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+
+    <!-- Tipografia Editorial + Retrô Confeitaria -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Playfair+Display:ital,wght@0,600;1,500;1,600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Arquivos de Estilo -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="perfil.css">
+</head>
+
+<body class="pagina-perfil">
+
+    <div class="moldura-principal">
+
+        <!-- Toldo Decorativo no Topo -->
+        <div class="toldo-topo" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+        </div>
+
+        <!-- Menu Superior com Logo -->
+        <header>
+            <a href="../amma.html" class="logo-container">
+                <img src="../imagens/logoAmma.png" alt="Logo AMMA" class="logo-img">
+                <span class="logo-texto">AMMA</span>
+            </a>
+
+            <!-- Atalhos no Menu Superior -->
+            <nav>
+                <a href="../amma.html">Início</a>
+                <a href="../amma.html">Quem Somos</a>
+                <a href="../amma.html">Receitas</a>
+            </nav>
+        </header>
+
+        <!-- Conteúdo Principal -->
+        <main class="perfil-conteudo">
+
+            <!-- Título da Página -->
+            <section class="perfil-titulo">
+                <span class="perfil-etiqueta">✦ SEU ESPAÇO ESPECIAL ✦</span>
+                <h1>Meu cantinho</h1>
+                <p>Um pouquinho sobre você e suas receitas favoritas.</p>
+            </section>
+
+            <!-- Cartão de Identificação do Usuário -->
+            <section class="cartao-perfil">
+                <div class="cartao-fundo"></div>
+                <div class="cartao-conteudo">
+
+                    <!-- Foto e Identificação -->
+                    <div class="perfil-identidade">
+                        <div class="foto-perfil-moldura">
+                            <img
+                                src="imagens/foto-perfil.jpg"
+                                alt="Foto do perfil"
+                                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+
+                            <div class="foto-placeholder">
+                                <span>♡</span>
+                                <small>Sua foto aqui</small>
+                            </div>
+                        </div>
+                        <span class="perfil-selo">MEU PERFIL</span>
+                        <h2 id="nome-perfil">Olá, visitante!</h2>
+                        <p class="perfil-frase">
+                            Uma pitada de carinho em cada receita.
+                        </p>
+                        <div class="perfil-assinatura">
+                            Feito com amor ♡
+                        </div>
+                    </div>
+
+                    <!-- Informações do Perfil -->
+                    <div class="perfil-informacoes">
+
+                        <div class="perfil-cabecalho">
+                            <span class="perfil-estrela">✦</span>
+                            <h2>Minha carteirinha</h2>
+                            <span class="perfil-estrela">✦</span>
+                        </div>
+
+                        <div class="perfil-detalhe">
+                            <span>Nome</span>
+                            <strong id="info-nome">Visitante</strong>
+                        </div>
+
+                        <div class="perfil-detalhe">
+                            <span>Apelido</span>
+                            <strong id="info-apelido">Meu cantinho</strong>
+                        </div>
+
+                        <div class="perfil-detalhe">
+                            <span>Minha frase</span>
+                            <strong id="info-frase">Feito com carinho e amor</strong>
+                        </div>
+
+                        <!-- Estatísticas das Receitas -->
+                        <div class="perfil-estatisticas">
+                            <div>
+                                <strong id="total-favoritos">0</strong>
+                                <span>Favoritas</span>
+                            </div>
+                            <div>
+                                <strong id="total-proprias">0</strong>
+                                <span>Suas receitas</span>
+                            </div>
+                            <div>
+                                <strong id="total-recomendadas">0</strong>
+                                <span>Recomendações</span>
+                            </div>
+                        </div>
+
+                        <p class="perfil-recado">
+                            "As melhores lembranças também têm sabor."
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Adesivos Decorativos do Cartão -->
+                <span class="adesivo adesivo-coracao">♡</span>
+                <span class="adesivo adesivo-estrela">✦</span>
+                <span class="adesivo adesivo-flor">✿</span>
+                <span class="adesivo adesivo-brilho">✧</span>
+
+            </section>
+
+            <!-- Seção de Receitas Favoritas -->
+            <section class="favoritos-area">
+                <div class="favoritos-titulo">
+                    <span class="perfil-etiqueta">GUARDADAS COM CARINHO</span>
+                    <h2>Minhas receitas favoritas</h2>
+                    <p>Todas aquelas delícias que você escolheu guardar.</p>
+                </div>
+
+                <!-- Filtros das Receitas Favoritas -->
+                <div class="filtros-favoritos">
+                    <button class="filtro-btn ativo" data-filtro="todas" type="button">
+                        Todas
+                    </button>
+                    <button class="filtro-btn" data-filtro="suas" type="button">
+                        Suas Receitas
+                    </button>
+                    <button class="filtro-btn" data-filtro="recomendacoes" type="button">
+                        Recomendações
+                    </button>
+                </div>
+
+                <!-- Lista de Receitas Favoritas -->
+                <div class="lista-favoritos" id="lista-favoritos">
+                    <!-- Mensagem exibida quando não houver favoritos -->
+                    <div class="favoritos-vazio" id="favoritos-vazio">
+                        <span>♡</span>
+                        <h3>Seu caderninho ainda está vazio!</h3>
+                        <p>
+                            Quando você favoritar uma receita, ela aparecerá
+                            aqui para você encontrar sempre que quiser.
+                        </p>
+                        <a href="../receitas/recomendacoes.html" class="botao botao-primario">Explorar receitas</a>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Rodapé -->
+        <footer>
+            <div class="rodape-conteudo">
+                <span class="etiqueta-cursiva">
+                    Um cantinho especial para guardar suas receitas favoritas!
+                </span>
+                <p class="copyright">
+                    © 2026 AMMA — Feito com carinho e amor.
+                </p>
+            </div>
+        </footer>
+    </div>
+
+</body>
+</html>

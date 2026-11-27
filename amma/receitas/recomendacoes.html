@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AMMA — Confeitaria &amp; Café</title>
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
+    <link rel="icon" type="image/x-icon" href="./favicon.ico">
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+    <link rel="manifest" href="./site.webmanifest">
+    
+    <!-- Tipografia (incluindo Caveat para escrita de giz) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Playfair+Display:ital,wght@0,600;1,500;1,600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="recomandacoes.css">
+</head>
+<body>
+
+    <div class="moldura-principal">
+        <!-- Toldo decorativo no topo -->
+        <div class="toldo-topo" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+        </div>
+
+        <!-- Menu Superior com Logo -->
+        <header>
+            <a href="../amma.html" class="logo-container">
+                <img src="../imagens/logoAmma.png" alt="Logo Amma" class="logo-img">
+                <span class="logo-texto">AMMA</span>
+            </a>
+
+            <!-- Atalhos no Menu Superior -->
+            <nav>
+                <a href="../amma.html">Início</a>
+                <a href="#vitrine">Receitas</a>
+                <a href="#quadro-giz">Preparo</a>
+            </nav>
+        </header>
+
+        <main>
+            <!-- Divisor Ornamental -->
+            <div class="divisor-ornamental" aria-hidden="true">
+                <span class="linha"></span>
+                <span class="titulo-divisor">✦ RECEITAS DO DIA ✦</span>
+                <span class="linha"></span>
+            </div>
+
+            <!-- =========================================================
+                 IMAGENS SOLTAS ESTILO REVISTA (SEM QUADRADO AO REDOR)
+                 Clique na foto para abrir apenas essa receita no quadro negro
+                 ========================================================= -->
+            <section id="vitrine" class="vitrine-editorial">
+                <p class="subtitulo-secao">Clique na imagem de uma receita para ver o modo de preparo no quadro negro lá embaixo.</p>
+
+                <div class="revista-solta-grid">
+
+                    <!-- ITEM 01 -->
+                    <div class="bloco-solto">
+                        <span class="numero-revista">01</span>
+                        <a href="#quadro-giz" class="img-solta-link" data-receita="receita-01" title="Ver modo de preparo">
+                            <img src="../imagens/boloChocolate.png" alt="Bolo de Chocolate">
+                        </a>
+                        <div class="caixa-info-revista">
+                            <h3>BOLO DE CHOCOLATE</h3>
+                            <p>Massa macia de cacau com cobertura cremosa. Clique na imagem para ver como fazer.</p>
+                        </div>
+                    </div>
+
+                    <!-- ITEM 02 -->
+                    <div class="bloco-solto bloco-direita">
+                        <span class="numero-revista">02</span>
+                        <a href="#quadro-giz" class="img-solta-link" data-receita="receita-02" title="Ver modo de preparo">
+                            <img src="../imagens/pudim.png" alt="Pudim de Leite Condensado">
+                        </a>
+                        <div class="caixa-info-revista">
+                            <h3>PUDIM DE LEITE CONDENSADO</h3>
+                            <p>Sobremesa clássica, cremosa e com calda dourada. Clique na imagem para ver como fazer.</p>
+                        </div>
+                    </div>
+
+                    <!-- ITEM 03 -->
+                    <div class="bloco-solto">
+                        <span class="numero-revista">03</span>
+                        <a href="#quadro-giz" class="img-solta-link" data-receita="receita-03" title="Ver modo de preparo">
+                            <img src="../imagens/coxinha.png" alt="Coxinha">
+                        </a>
+                        <div class="caixa-info-revista">
+                            <h3>COXINHA</h3>
+                            <p>Salgado dourado e crocante por fora com recheio cremoso. Clique na imagem para ver como fazer.</p>
+                        </div>
+                    </div>
+
+                    <!-- ITEM 04 -->
+                    <div class="bloco-solto bloco-direita">
+                        <span class="numero-revista">04</span>
+                        <a href="#quadro-giz" class="img-solta-link" data-receita="receita-04" title="Ver modo de preparo">
+                            <img src="../imagens/empadinha.png" alt="Empadinha">
+                        </a>
+                        <div class="caixa-info-revista">
+                            <h3>EMPADINHA</h3>
+                            <p>Massa que derrete na boca com recheio saboroso. Clique na imagem para ver como fazer.</p>
+                        </div>
+                    </div>
+
+                    <!-- ITEM 05 -->
+                    <div class="bloco-solto">
+                        <span class="numero-revista">05</span>
+                        <a href="#quadro-giz" class="img-solta-link" data-receita="receita-05" title="Ver modo de preparo">
+                            <img src="../imagens/chocolateQuente.png" alt="Chocolate Quente">
+                        </a>
+                        <div class="caixa-info-revista">
+                            <h3>CHOCOLATE QUENTE</h3>
+                            <p>Bebida cremosa e quentinha para acompanhar o café da tarde. Clique na imagem para ver como fazer.</p>
+                        </div>
+                    </div>
+
+                    <!-- ITEM 06 -->
+                    <div class="bloco-solto bloco-direita">
+                        <span class="numero-revista">06</span>
+                        <a href="#quadro-giz" class="img-solta-link" data-receita="receita-06" title="Ver modo de preparo">
+                            <img src="../imagens/matcha.png" alt="Brigadeiro Cremoso">
+                        </a>
+                        <div class="caixa-info-revista">
+                            <h3>BRIGADEIRO CREMOSO</h3>
+                            <p>Bebida verde bem cremosa e refrescante para acompanhar o café da tarde. Clique na imagem para ver como fazer.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 QUADRO NEGRO DE GIZ (APARECE APENAS A RECEITA CLICADA)
+                 ========================================================= -->
+            <section id="quadro-giz" class="quadro-negro-wrapper">
+                <div class="quadro-negro">
+                    <div class="quadro-cabecalho">
+                        <span class="giz-etiqueta">~ modo de preparo no quadro ~</span>
+                        <h2 id="titulo-quadro-giz">Clique em uma receita acima</h2>
+                        <button type="button" id="fechar-receita-btn" class="botao-fechar-giz" style="display: none;">✕ fechar receita</button>
+                    </div>
+
+                    <!-- Mensagem inicial quando nenhuma receita foi clicada -->
+                    <div id="quadro-vazio" class="quadro-vazio">
+                        <p>Nenhuma receita selecionada no momento.</p>
+                        <span>Clique em uma das fotos lá em cima para escrever a receita aqui!</span>
+                    </div>
+
+                    <!-- RECEITA 01: BOLO DE CHOCOLATE -->
+                    <article id="receita-01" class="receita-unica" style="display: none;">
+                        <div class="giz-colunas">
+                            <div class="giz-ingredientes">
+                                <h4>Ingredientes:</h4>
+                                <ul>
+                                    <li>3 ovos</li>
+                                    <li>1 xícara de açúcar</li>
+                                    <li>1/2 xícara de óleo</li>
+                                    <li>1 xícara de leite morno</li>
+                                    <li>1 xícara de chocolate em pó 50%</li>
+                                    <li>2 xícaras de farinha de trigo</li>
+                                    <li>1 colher (sopa) de fermento em pó</li>
+                                </ul>
+                            </div>
+                            <div class="giz-preparo">
+                                <h4>Como Fazer:</h4>
+                                <ol>
+                                    <li>Bata os ovos, o açúcar e o óleo até ficar homogêneo.</li>
+                                    <li>Adicione aos poucos a farinha, o chocolate em pó e o leite morno.</li>
+                                    <li>Misture o fermento delicadamente com uma espátula.</li>
+                                    <li>Despeje em forma untada e asse a 180°C por cerca de 35 minutos.</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- RECEITA 02: PUDIM DE LEITE CONDENSADO -->
+                    <article id="receita-02" class="receita-unica" style="display: none;">
+                        <div class="giz-colunas">
+                            <div class="giz-ingredientes">
+                                <h4>Ingredientes:</h4>
+                                <ul>
+                                    <li>1 lata de leite condensado</li>
+                                    <li>2 medidas (da lata) de leite</li>
+                                    <li>3 ovos</li>
+                                    <li>1 xícara de açúcar (para a calda)</li>
+                                </ul>
+                            </div>
+                            <div class="giz-preparo">
+                                <h4>Como Fazer:</h4>
+                                <ol>
+                                    <li>Derreta o açúcar em fogo baixo até formar uma calda âmbar e forre a forma.</li>
+                                    <li>Bata o leite condensado, o leite e os ovos no liquidificador.</li>
+                                    <li>Despeje na forma, cubra com papel alumínio e asse em banho-maria por 1h10 a 180°C.</li>
+                                    <li>Leve à geladeira por pelo menos 4 horas antes de desenformar.</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- RECEITA 03: COXINHA -->
+                    <article id="receita-03" class="receita-unica" style="display: none;">
+                        <div class="giz-colunas">
+                            <div class="giz-ingredientes">
+                                <h4>Ingredientes:</h4>
+                                <ul>
+                                    <li>2 xícaras de caldo do cozimento do frango</li>
+                                    <li>2 xícaras de farinha de trigo</li>
+                                    <li>2 colheres (sopa) de manteiga</li>
+                                    <li>Peito de frango desfiado e temperado</li>
+                                    <li>Farinha de rosca e ovos para empanar</li>
+                                </ul>
+                            </div>
+                            <div class="giz-preparo">
+                                <h4>Como Fazer:</h4>
+                                <ol>
+                                    <li>Ferva o caldo com a manteiga, jogue a farinha de uma vez e mexa até desgrudar da panela.</li>
+                                    <li>Sove a massa morna, abra porções na mão, recheie com o frango e modele as coxinhas.</li>
+                                    <li>Passe no ovo batido e na farinha de rosca.</li>
+                                    <li>Frite em óleo quente até dourar e escorra em papel toalha.</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- RECEITA 04: EMPADINHA -->
+                    <article id="receita-04" class="receita-unica" style="display: none;">
+                        <div class="giz-colunas">
+                            <div class="giz-ingredientes">
+                                <h4>Ingredientes:</h4>
+                                <ul>
+                                    <li>3 xícaras de farinha de trigo</li>
+                                    <li>150g de manteiga gelada em cubos</li>
+                                    <li>1 ovo (mais 1 gema para pincelar)</li>
+                                    <li>1 pitada de sal e água gelada se precisar</li>
+                                    <li>Recheio cremoso de sua preferência</li>
+                                </ul>
+                            </div>
+                            <div class="giz-preparo">
+                                <h4>Como Fazer:</h4>
+                                <ol>
+                                    <li>Misture a farinha, o sal e a manteiga com a ponta dos dedos até formar uma farofa.</li>
+                                    <li>Junte o ovo e amasse até formar uma massa lisa sem sovar demais.</li>
+                                    <li>Forre as forminhas, coloque o recheio, cubra com a massa, pincele gema e asse a 180°C por cerca de 30 minutos.</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- RECEITA 05: CHOCOLATE QUENTE -->
+                    <article id="receita-05" class="receita-unica" style="display: none;">
+                        <div class="giz-colunas">
+                            <div class="giz-ingredientes">
+                                <h4>Ingredientes:</h4>
+                                <ul>
+                                    <li>2 xícaras de leite integral</li>
+                                    <li>3 colheres (sopa) de chocolate em pó ou cacau</li>
+                                    <li>2 colheres (sopa) de açúcar</li>
+                                    <li>1 colher (chá) de amido de milho</li>
+                                    <li>2 colheres (sopa) de creme de leite</li>
+                                </ul>
+                            </div>
+                            <div class="giz-preparo">
+                                <h4>Como Fazer:</h4>
+                                <ol>
+                                    <li>Em uma panela, misture o leite, o chocolate, o açúcar e o amido dissolvido.</li>
+                                    <li>Leve ao fogo baixo mexendo sempre até engrossar levemente.</li>
+                                    <li>Desligue o fogo, incorpore o creme de leite e sirva bem quentinho.</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- RECEITA 06: MATCHA  -->
+                    <article id="receita-06" class="receita-unica" style="display: none;">
+                        <div class="giz-colunas">
+                            <div class="giz-ingredientes">
+                                <h4>Ingredientes:</h4>
+                                <ul>
+                                    <li>1 colher de chá de chá verde matcha em pó (peneirado)</li>
+                                    <li>50 ml de água quente (cerca de 75°C–80°C, não a ferver)</li>
+                                    <li>150 ml de leite frio (ou bebida vegetal, como aveia ou amêndoa)</li>
+                                    <li>1 a 2 colheres de chá de mel, xarope de ácer ou leite condensado (a gosto)</li>
+                                    <li>Pedras de gelo a gosto</li>
+                                </ul>
+                            </div>
+                            <div class="giz-preparo">
+                                <h4>Como Fazer:</h4>
+                                <ol>
+                                    <li>Coloca o matcha em pó numa tigela ou chávena pequena, junta a água quente e bate bem (com chasen/batedor de bambu, fouet pequeno ou mini-batedor elétrico) até dissolver e formar uma espuma fina.</li>
+                                    <li>Num copo alto, adiciona o gelo e o adoçante escolhido.</li>
+                                    <li>Verte o leite frio sobre o gelo e mexe de leve.</li>
+                                    <li>Por fim, despeja o matcha batido por cima devagar para criar o efeito em camadas verdes e cremosas. Mexe antes de beber e serve na hora</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Apagador e giz decorativos -->
+                    <div class="giz-acessorios" aria-hidden="true">
+                        <span class="giz-branco"></span>
+                        <span class="giz-rosa"></span>
+                        <span class="apagador"></span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Rodapé alinhado dentro da moldura -->
+        <footer>
+            <div class="rodape-conteudo">
+                <p class="rodape-frase">Um cantinho especial para guardar suas receitas favoritas e nunca perder aquele sabor de sempre!</p>
+                <p class="copyright">© 2026 AMMA — Feito com carinho e amor.</p>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Script para mostrar SOMENTE a receita clicada no quadro negro -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const linksReceitas = document.querySelectorAll(".img-solta-link");
+            const todasReceitas = document.querySelectorAll(".receita-unica");
+            const quadroVazio = document.getElementById("quadro-vazio");
+            const tituloQuadro = document.getElementById("titulo-quadro-giz");
+            const btnFechar = document.getElementById("fechar-receita-btn");
+            const quadroSecao = document.getElementById("quadro-giz");
+
+            linksReceitas.forEach(function (link) {
+                link.addEventListener("click", function (evento) {
+                    evento.preventDefault();
+
+                    const alvoId = link.getAttribute("data-receita");
+                    const nomeReceita = link.parentElement.querySelector("h3").textContent;
+
+                    todasReceitas.forEach(function (item) {
+                        item.style.display = "none";
+                    });
+
+                    const receitaSelecionada = document.getElementById(alvoId);
+                    if (receitaSelecionada) {
+                        quadroVazio.style.display = "none";
+                        receitaSelecionada.style.display = "block";
+                        tituloQuadro.textContent = nomeReceita;
+                        btnFechar.style.display = "inline-block";
+                    }
+
+                    quadroSecao.scrollIntoView({ behavior: "smooth", block: "start" });
+                });
+            });
+
+            btnFechar.addEventListener("click", function () {
+                todasReceitas.forEach(function (item) {
+                    item.style.display = "none";
+                });
+                quadroVazio.style.display = "block";
+                tituloQuadro.textContent = "Clique em uma receita acima";
+                btnFechar.style.display = "none";
+            });
+        });
+    </script>
+
+</body>
+</html>

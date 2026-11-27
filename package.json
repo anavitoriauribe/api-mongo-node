@@ -1,7 +1,7 @@
 {
   "name": "api-mongo-node",
   "version": "1.0.0",
-  "description": "",
+  "description": "Este projeto consiste em uma API REST desenvolvida com Node.js, Express e MongoDB, com o objetivo de realizar operações CRUD (Create, Read, Update e Delete) em uma coleção de produtos.",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
@@ -11,8 +11,16 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "cors": "^2.8.6",
     "express": "^5.3.0",
-    "mongodb": "^7.7.0"
-  }
+    "mongodb": "^7.8.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anavitoriauribe/api-mongo-node.git"
+  },
+  "bugs": {
+    "url": "https://github.com/anavitoriauribe/api-mongo-node/issues"
+  },
+  "homepage": "https://github.com/anavitoriauribe/api-mongo-node#readme"
 }
-

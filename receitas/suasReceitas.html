@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AMMA — Suas Receitas</title>
+
+    <!-- Favicons (caminho volta uma pasta com ../) -->
+    <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+    <link rel="manifest" href="../site.webmanifest">
+
+    <!-- Tipografia -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Playfair+Display:ital,wght@0,600;1,500;1,600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="suasReceitas.css">
+</head>
+<body>
+
+    <div class="moldura-principal">
+        <!-- Toldo decorativo no topo -->
+        <div class="toldo-topo" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+        </div>
+
+        <!-- Menu Superior com Logo -->
+        <header>
+            <a href="../amma.html" class="logo-container">
+                <img src="../imagens.amma/logoAmma.png" alt="Logo Amma" class="logo-img">
+                <span class="logo-texto">AMMA</span>
+            </a>
+
+            <!-- Atalhos no Menu Superior -->
+            <nav>
+              <a href="../perfil/seuPerfil.html">Seu perfil</a>
+              <a href="../amma.html#quemSomos">Quem Somos</a>
+              <a href="../amma.html#vitrine">Receitas</a>
+            </nav>
+        </header>
+
+        <!-- Conteúdo Principal -->
+        <main>
+
+            <!-- Divisor Ornamental -->
+            <div class="divisor-ornamental" aria-hidden="true">
+                <span class="linha"></span>
+                <span class="titulo-divisor">✦ SUAS RECEITAS ✦</span>
+                <span class="linha"></span>
+            </div>
+
+            <!-- Caderninho em duas folhas com virada de página -->
+            <section id="caderno-receitas" class="caderno-secao">
+                <div class="caderno-barra-topo">
+                    <div class="caderno-acoes-topo">
+                        <button type="button" id="btn-nova-receita" class="caderno-btn">+ Nova receita</button>
+                        <button type="button" class="caderno-btn-claro ativo" data-filtro="todas">Todas</button>
+                        <button type="button" class="caderno-btn-claro" data-filtro="favoritas">♥ Favoritas</button>
+                    </div>
+
+                    <div class="caderno-paginacao">
+                        <button type="button" id="btn-pagina-anterior" class="caderno-btn-claro" disabled>« Folha anterior</button>
+                        <span id="indicador-pagina" class="caderno-contador">0 / 0</span>
+                        <button type="button" id="btn-proxima-pagina" class="caderno-btn-claro" disabled>Próxima folha »</button>
+                    </div>
+                </div>
+
+                <div class="caderno-livro">
+                    <div class="caderno-capa">
+                        <div class="caderno-lombada" aria-hidden="true"></div>
+                        <div id="folha-virando" class="folha-virando" aria-hidden="true"></div>
+
+                        <article class="caderno-folha caderno-folha-esq">
+                            <div class="folha-topo">
+                                <span id="num-folha-esq">FOLHA 01</span>
+                                <span id="cat-folha-esq">Categoria</span>
+                            </div>
+                            <div id="conteudo-folha-esq"></div>
+                        </article>
+
+                        <article class="caderno-folha caderno-folha-dir">
+                            <div class="folha-topo">
+                                <span id="num-folha-dir">FOLHA 02</span>
+                                <button type="button" id="btn-favorito-folha" class="btn-coracao" title="Favoritar" style="display: none;">♡</button>
+                            </div>
+                            <div id="conteudo-folha-dir" class="folha-dir-corpo"></div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- mensagem de sucesso ou de erro -->
+                <p id="mensagem"></p>
+            </section>
+
+            <!-- Formulário para cadastrar ou atualizar receita -->
+            <section id="nova-receita" class="form-receita-secao">
+                <h2 id="titulo-form">Adicionar receita</h2>
+
+                <form id="form-receita">
+                    <input type="hidden" id="receita-id">
+
+                    <label for="titulo">Título</label>
+                    <input type="text" id="titulo" required>
+
+                    <label for="categoria">Categoria</label>
+                    <select id="categoria" required>
+                        <option value="">Selecione...</option>
+                        <option value="Salgados">Salgados</option>
+                        <option value="Doces">Doces</option>
+                        <option value="Bebidas">Bebidas</option>
+                    </select>
+
+                    <label for="ingredientes">Ingredientes (um por linha)</label>
+                    <textarea id="ingredientes" rows="6" required></textarea>
+
+                    <label for="modoPreparo">Modo de preparo</label>
+                    <textarea id="modoPreparo" rows="6" required></textarea>
+
+                    <label class="form-favorito-check">
+                        <input type="checkbox" id="favorita">
+                        <span>Favoritar receita (aparece em Seu perfil)</span>
+                    </label>
+
+                    <div class="form-botoes">
+                        <button type="submit" id="btn-submit-receita">Salvar receita</button>
+                        <button type="button" id="btn-cancelar-edicao" class="caderno-btn-claro" style="display: none;">Cancelar edição</button>
+                    </div>
+                </form>
+            </section>
+
+        </main>
+
+        <!-- Rodapé -->
+        <footer>
+            <div class="rodape-conteudo">
+                <span class="etiqueta-cursiva">Um cantinho especial para guardar suas receitas favoritas e nunca perder aquele sabor de sempre!</span>
+
+                <p class="copyright">© 2026 AMMA — Feito com carinho e amor.</p>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        const API_URL = "http://localhost:3000/receitas";
+        const FAVORITOS_KEY = "amma_favoritas_ids_v1";
+        const CACHE_KEY = "amma_receitas_cache_v1";
+        const MARCADOS_KEY = "amma_ingredientes_marcados_v1";
+
+        const form = document.getElementById("form-receita");
+        const mensagem = document.getElementById("mensagem");
+        const tituloForm = document.getElementById("titulo-form");
+        const btnSubmit = document.getElementById("btn-submit-receita");
+        const btnCancelar = document.getElementById("btn-cancelar-edicao");
+        const btnNovaReceita = document.getElementById("btn-nova-receita");
+
+        const inputId = document.getElementById("receita-id");
+        const inputTitulo = document.getElementById("titulo");
+        const inputCategoria = document.getElementById("categoria");
+        const inputIngredientes = document.getElementById("ingredientes");
+        const inputModoPreparo = document.getElementById("modoPreparo");
+        const inputFavorita = document.getElementById("favorita");
+
+        const btnAnterior = document.getElementById("btn-pagina-anterior");
+        const btnProxima = document.getElementById("btn-proxima-pagina");
+        const indicadorPagina = document.getElementById("indicador-pagina");
+        const folhaVirando = document.getElementById("folha-virando");
+        const numFolhaEsq = document.getElementById("num-folha-esq");
+        const numFolhaDir = document.getElementById("num-folha-dir");
+        const catFolhaEsq = document.getElementById("cat-folha-esq");
+        const conteudoEsq = document.getElementById("conteudo-folha-esq");
+        const conteudoDir = document.getElementById("conteudo-folha-dir");
+        const btnFavoritoFolha = document.getElementById("btn-favorito-folha");
+
+        let todasReceitas = [];
+        let receitasFiltradas = [];
+        let paginaAtual = 0;
+        let filtroAtual = "todas";
+
+        function escapar(texto) {
+            const div = document.createElement("div");
+            div.textContent = texto == null ? "" : String(texto);
+            return div.innerHTML;
+        }
+
+        function lerFavoritosIds() {
+            try {
+                return JSON.parse(localStorage.getItem(FAVORITOS_KEY) || "[]");
+            } catch {
+                return [];
+            }
+        }
+
+        function salvarFavoritosIds(ids) {
+            localStorage.setItem(FAVORITOS_KEY, JSON.stringify([...new Set(ids)]));
+        }
+
+        /* ---------- Ingredientes que o usuário já tem ----------
+           Guardado no navegador, por receita:
+           { "idDaReceita": ["farinha", "ovos"] }                  */
+
+        function lerMarcados() {
+            try {
+                return JSON.parse(localStorage.getItem(MARCADOS_KEY) || "{}");
+            } catch {
+                return {};
+            }
+        }
+
+        function ingredientesMarcados(idReceita) {
+            const lista = lerMarcados()[idReceita];
+            return Array.isArray(lista) ? lista : [];
+        }
+
+        function alternarIngrediente(idReceita, texto, marcado) {
+            const todos = lerMarcados();
+            const conjunto = new Set(todos[idReceita] || []);
+            if (marcado) conjunto.add(texto);
+            else conjunto.delete(texto);
+
+            if (conjunto.size > 0) todos[idReceita] = [...conjunto];
+            else delete todos[idReceita];
+
+            try {
+                localStorage.setItem(MARCADOS_KEY, JSON.stringify(todos));
+            } catch {}
+        }
+
+        function removerMarcadosDaReceita(idReceita) {
+            const todos = lerMarcados();
+            delete todos[idReceita];
+            try {
+                localStorage.setItem(MARCADOS_KEY, JSON.stringify(todos));
+            } catch {}
+        }
+
+        function atualizarContadorIngredientes() {
+            const contador = document.getElementById("contador-ingredientes");
+            if (!contador) return;
+            const total = conteudoEsq.querySelectorAll(".ingrediente-check").length;
+            const tenho = conteudoEsq.querySelectorAll(".ingrediente-check:checked").length;
+            contador.textContent = tenho === total && total > 0
+                ? "Você já tem tudo! ♡"
+                : `Você já tem ${tenho} de ${total}`;
+        }
+
+        function normalizar(item) {
+            const id = String(item.id ?? item._id ?? "");
+            const favs = lerFavoritosIds();
+            const favorita = typeof item.favorita === "boolean" ? item.favorita : favs.includes(id);
+            const ingredientes = Array.isArray(item.ingredientes)
+                ? item.ingredientes
+                : String(item.ingredientes || "").split("\n").map((s) => s.trim()).filter(Boolean);
+
+            return {
+                id,
+                titulo: item.titulo || "",
+                categoria: item.categoria || "",
+                ingredientes,
+                modoPreparo: item.modoPreparo ?? item.modo_preparo ?? "",
+                favorita
+            };
+        }
+
+        function limparFormulario() {
+            form.reset();
+            inputId.value = "";
+            tituloForm.textContent = "Adicionar receita";
+            btnSubmit.textContent = "Salvar receita";
+            btnCancelar.style.display = "none";
+        }
+
+        function iniciarAtualizacao(rec) {
+            inputId.value = rec.id;
+            inputTitulo.value = rec.titulo;
+            inputCategoria.value = rec.categoria;
+            inputIngredientes.value = rec.ingredientes.join("\n");
+            inputModoPreparo.value = rec.modoPreparo;
+            inputFavorita.checked = Boolean(rec.favorita);
+            tituloForm.textContent = "Atualizar receita";
+            btnSubmit.textContent = "Atualizar receita";
+            btnCancelar.style.display = "inline-block";
+            mensagem.textContent = `Editando "${rec.titulo}". Altere os campos e clique em Atualizar receita.`;
+            document.getElementById("nova-receita").scrollIntoView({ behavior: "smooth" });
+        }
+
+        async function deletarReceita(rec) {
+            if (!rec || !rec.id) {
+                mensagem.textContent = "Receita sem ID para deletar.";
+                return;
+            }
+            if (!confirm(`Deseja realmente deletar "${rec.titulo}"?`)) return;
+
+            try {
+                const resposta = await fetch(`${API_URL}/${encodeURIComponent(rec.id)}`, {
+                    method: "DELETE"
+                });
+                const dados = await resposta.json().catch(() => ({}));
+
+                if (resposta.ok) {
+                    salvarFavoritosIds(lerFavoritosIds().filter((id) => id !== rec.id));
+                    removerMarcadosDaReceita(rec.id);
+                    todasReceitas = todasReceitas.filter((r) => r.id !== rec.id);
+                    localStorage.setItem(CACHE_KEY, JSON.stringify(todasReceitas));
+                    if (inputId.value === rec.id) limparFormulario();
+                    mensagem.textContent = "Receita deletada com sucesso!";
+                    renderizarCaderno();
+                } else {
+                    mensagem.textContent = dados.erro || "Não foi possível deletar a receita.";
+                }
+            } catch {
+                mensagem.textContent = "Não foi possível conectar à API. O servidor está rodando?";
+            }
+        }
+
+        function animarFolha(dir) {
+            folhaVirando.classList.remove("prox", "ant");
+            void folhaVirando.offsetWidth;
+            folhaVirando.classList.add(dir === "prox" ? "prox" : "ant");
+        }
+
+        function renderizarCaderno(dir = null) {
+            receitasFiltradas = filtroAtual === "favoritas"
+                ? todasReceitas.filter((r) => r.favorita)
+                : [...todasReceitas];
+
+            if (paginaAtual >= receitasFiltradas.length) {
+                paginaAtual = Math.max(0, receitasFiltradas.length - 1);
+            }
+
+            if (dir && receitasFiltradas.length > 1) {
+                animarFolha(dir);
+            }
+
+            const total = receitasFiltradas.length;
+            if (total === 0) {
+                indicadorPagina.textContent = "0 / 0";
+                btnAnterior.disabled = true;
+                btnProxima.disabled = true;
+                numFolhaEsq.textContent = "FOLHA 01";
+                numFolhaDir.textContent = "FOLHA 02";
+                catFolhaEsq.textContent = "";
+                btnFavoritoFolha.style.display = "none";
+                conteudoEsq.innerHTML = `<p class="folha-preparo">Nenhuma receita encontrada.</p>`;
+                conteudoDir.innerHTML = `<p class="folha-preparo">Cadastre uma receita no formulário abaixo.</p>`;
+                return;
+            }
+
+            const rec = receitasFiltradas[paginaAtual];
+            indicadorPagina.textContent = `${paginaAtual + 1} / ${total}`;
+            btnAnterior.disabled = paginaAtual === 0;
+            btnProxima.disabled = paginaAtual === total - 1;
+
+            numFolhaEsq.textContent = `FOLHA ${String(paginaAtual * 2 + 1).padStart(2, "0")}`;
+            numFolhaDir.textContent = `FOLHA ${String(paginaAtual * 2 + 2).padStart(2, "0")}`;
+            catFolhaEsq.textContent = rec.categoria;
+
+            btnFavoritoFolha.style.display = "inline-block";
+            btnFavoritoFolha.textContent = rec.favorita ? "♥" : "♡";
+            btnFavoritoFolha.classList.toggle("ativo", Boolean(rec.favorita));
+
+            const marcados = ingredientesMarcados(rec.id);
+
+            conteudoEsq.innerHTML = `
+                <h2 class="folha-titulo">${escapar(rec.titulo)}</h2>
+                <h3 class="folha-subtitulo">Ingredientes</h3>
+                <p id="contador-ingredientes" class="ingredientes-contador"></p>
+                <ul class="folha-lista lista-ingredientes">
+                    ${rec.ingredientes.map((ing, i) => {
+                        const tenho = marcados.includes(ing);
+                        return `
+                        <li class="ingrediente-item${tenho ? " tenho" : ""}">
+                            <label class="ingrediente-label">
+                                <input type="checkbox" class="ingrediente-check" data-indice="${i}" ${tenho ? "checked" : ""}>
+                                <span class="ingrediente-caixa" aria-hidden="true"></span>
+                                <span class="ingrediente-texto">${escapar(ing)}</span>
+                            </label>
+                        </li>`;
+                    }).join("")}
+                </ul>
+            `;
+
+            conteudoEsq.querySelectorAll(".ingrediente-check").forEach((caixa) => {
+                caixa.addEventListener("change", () => {
+                    const texto = rec.ingredientes[Number(caixa.dataset.indice)];
+                    alternarIngrediente(rec.id, texto, caixa.checked);
+                    caixa.closest(".ingrediente-item").classList.toggle("tenho", caixa.checked);
+                    atualizarContadorIngredientes();
+                });
+            });
+            atualizarContadorIngredientes();
+
+            conteudoDir.innerHTML = `
+                <div>
+                    <h3 class="folha-subtitulo">Modo de preparo</h3>
+                    <p class="folha-preparo">${escapar(rec.modoPreparo)}</p>
+                </div>
+                <div class="folha-acoes">
+                    <button type="button" id="btn-atualizar-folha" class="caderno-btn-claro">Atualizar</button>
+                    <button type="button" id="btn-deletar-folha" class="caderno-btn-excluir">Deletar</button>
+                </div>
+            `;
+
+            document.getElementById("btn-atualizar-folha").addEventListener("click", () => iniciarAtualizacao(rec));
+            document.getElementById("btn-deletar-folha").addEventListener("click", () => deletarReceita(rec));
+        }
+
+        async function carregarReceitas(focarId = null) {
+            try {
+                const resposta = await fetch(API_URL);
+                if (!resposta.ok) throw new Error();
+                const dados = await resposta.json();
+                const lista = Array.isArray(dados) ? dados : (dados.receitas || dados.data || []);
+                todasReceitas = lista.map(normalizar);
+                localStorage.setItem(CACHE_KEY, JSON.stringify(todasReceitas));
+            } catch {
+                try {
+                    const cache = JSON.parse(localStorage.getItem(CACHE_KEY) || "[]");
+                    todasReceitas = cache.map(normalizar);
+                } catch {
+                    todasReceitas = [];
+                }
+            }
+
+            if (focarId) {
+                const idx = todasReceitas.findIndex((r) => r.id === String(focarId));
+                if (idx >= 0) {
+                    filtroAtual = "todas";
+                    document.querySelectorAll("[data-filtro]").forEach((b) => {
+                        b.classList.toggle("ativo", b.getAttribute("data-filtro") === "todas");
+                    });
+                    paginaAtual = idx;
+                }
+            }
+
+            renderizarCaderno();
+        }
+
+        btnFavoritoFolha.addEventListener("click", async () => {
+            const rec = receitasFiltradas[paginaAtual];
+            if (!rec) return;
+            const novoEstado = !rec.favorita;
+            rec.favorita = novoEstado;
+
+            const favs = lerFavoritosIds().filter((id) => id !== rec.id);
+            if (novoEstado && rec.id) favs.push(rec.id);
+            salvarFavoritosIds(favs);
+            localStorage.setItem(CACHE_KEY, JSON.stringify(todasReceitas));
+            renderizarCaderno();
+
+            try {
+                const resp = await fetch(`${API_URL}/${encodeURIComponent(rec.id)}`, {
+                    method: "PATCH",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ favorita: novoEstado })
+                });
+                if (!resp.ok) {
+                    await fetch(`${API_URL}/${encodeURIComponent(rec.id)}`, {
+                        method: "PUT",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            titulo: rec.titulo,
+                            categoria: rec.categoria,
+                            ingredientes: rec.ingredientes,
+                            modoPreparo: rec.modoPreparo,
+                            favorita: novoEstado
+                        })
+                    });
+                }
+                mensagem.textContent = novoEstado
+                    ? "Receita favoritada! Ela aparece em Seu perfil."
+                    : "Receita removida das favoritas.";
+            } catch {
+                mensagem.textContent = "Favorito salvo; verifique a conexão com a API.";
+            }
+        });
+
+        form.addEventListener("submit", async (evento) => {
+            evento.preventDefault();
+
+            const listaIngredientes = inputIngredientes.value
+                .split("\n")
+                .map((item) => item.trim())
+                .filter((item) => item !== "");
+
+            if (listaIngredientes.length === 0) {
+                mensagem.textContent = "Informe pelo menos um ingrediente.";
+                return;
+            }
+
+            const idEdicao = inputId.value.trim();
+            const favorita = inputFavorita.checked;
+
+            const receita = {
+                titulo: inputTitulo.value.trim(),
+                categoria: inputCategoria.value,
+                ingredientes: listaIngredientes,
+                modoPreparo: inputModoPreparo.value.trim(),
+                favorita
+            };
+
+            try {
+                const url = idEdicao ? `${API_URL}/${encodeURIComponent(idEdicao)}` : API_URL;
+                const metodo = idEdicao ? "PUT" : "POST";
+
+                const resposta = await fetch(url, {
+                    method: metodo,
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(receita)
+                });
+
+                const dados = await resposta.json().catch(() => ({}));
+
+                if (resposta.ok) {
+                    const salva = normalizar(
+                        dados.receita || dados.data || (dados.id || dados._id ? dados : { ...receita, id: idEdicao || String(Date.now()) })
+                    );
+                    salva.favorita = favorita;
+                    const favs = lerFavoritosIds().filter((id) => id !== salva.id);
+                    if (salva.favorita && salva.id) favs.push(salva.id);
+                    salvarFavoritosIds(favs);
+
+                    mensagem.textContent = idEdicao
+                        ? "Receita atualizada com sucesso!"
+                        : "Receita salva com sucesso!";
+                    limparFormulario();
+                    await carregarReceitas(salva.id);
+                } else {
+                    mensagem.textContent = dados.erro || "Erro ao salvar receita.";
+                }
+            } catch {
+                mensagem.textContent = "Não foi possível conectar à API. O servidor está rodando?";
+            }
+        });
+
+        btnNovaReceita.addEventListener("click", () => {
+            limparFormulario();
+            document.getElementById("nova-receita").scrollIntoView({ behavior: "smooth" });
+        });
+
+        btnCancelar.addEventListener("click", () => {
+            limparFormulario();
+            mensagem.textContent = "";
+        });
+
+        btnAnterior.addEventListener("click", () => {
+            if (paginaAtual > 0) {
+                paginaAtual--;
+                renderizarCaderno("ant");
+            }
+        });
+
+        btnProxima.addEventListener("click", () => {
+            if (paginaAtual < receitasFiltradas.length - 1) {
+                paginaAtual++;
+                renderizarCaderno("prox");
+            }
+        });
+
+        document.querySelectorAll("[data-filtro]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll("[data-filtro]").forEach((b) => b.classList.remove("ativo"));
+                btn.classList.add("ativo");
+                filtroAtual = btn.getAttribute("data-filtro");
+                paginaAtual = 0;
+                renderizarCaderno();
+            });
+        });
+
+        carregarReceitas();
+    </script>
+</body>
+</html>

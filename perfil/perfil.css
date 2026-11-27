@@ -1,0 +1,955 @@
+/* =========================================
+   PERFIL AMMA — PALETA DE CORES
+   ========================================= */
+
+.pagina-perfil {
+    --perfil-vinho: #6E363B;
+    --perfil-rosa: #EBC6C2;
+    --perfil-amarelo: #E2BF72;
+    --perfil-salvia: #8B9A7F;
+    --perfil-creme: #FAF5EC;
+    --perfil-branco: #FFFDF9;
+    --perfil-texto: #4A3531;
+
+    margin: 0;
+    padding: 24px 16px;
+    color: var(--perfil-texto);
+    background-color: #EFE6D8;
+
+    /* Fundo xadrez igual ao da página inicial */
+    background-image:
+        linear-gradient(90deg, rgba(201, 122, 99, 0.06) 50%, transparent 50%),
+        linear-gradient(rgba(201, 122, 99, 0.06) 50%, transparent 50%);
+
+    background-size: 36px 36px;
+    font-family: 'Quicksand', sans-serif;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   RESET BÁSICO
+   ========================================= */
+
+.pagina-perfil * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   ESTRUTURA PRINCIPAL E MOLDURA
+   IGUAL À PÁGINA INICIAL
+   ========================================= */
+
+.pagina-perfil .moldura-principal {
+    position: relative;
+    max-width: 1040px;
+    min-height: 100vh;
+    margin: 0 auto;
+    background-color: var(--perfil-creme);
+    border: 2px solid rgba(110, 52, 58, 0.18);
+    border-radius: 28px;
+    box-shadow: 0 14px 35px rgba(74, 53, 49, 0.08);
+    overflow: hidden;
+}
+
+/* Borda interna pontilhada */
+
+.pagina-perfil .moldura-principal::after {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border: 2px dotted rgba(110, 52, 58, 0.25);
+    border-radius: 20px;
+    pointer-events: none;
+    z-index: 10;
+}
+
+
+/* =========================================
+   TOLDO DECORATIVO
+   IGUAL À PÁGINA INICIAL
+   ========================================= */
+
+.pagina-perfil .toldo-topo {
+    display: flex;
+    width: 100%;
+    height: 34px;
+    position: relative;
+    z-index: 2;
+}
+
+.pagina-perfil .toldo-topo span {
+    flex: 1;
+    height: 100%;
+    border-bottom-left-radius: 50% 14px;
+    border-bottom-right-radius: 50% 14px;
+    box-shadow: 0 4px 6px rgba(74, 53, 49, 0.08);
+}
+
+.pagina-perfil .toldo-topo span:nth-child(odd) {
+    background-color: var(--perfil-vinho);
+}
+
+.pagina-perfil .toldo-topo span:nth-child(even) {
+    background-color: var(--perfil-rosa);
+}
+
+
+/* =========================================
+   CABEÇALHO E NAVEGAÇÃO
+   IGUAL À PÁGINA INICIAL
+   ========================================= */
+
+.pagina-perfil header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 44px;
+    flex-wrap: wrap;
+    gap: 16px;
+    position: relative;
+    z-index: 6;
+    background: transparent;
+}
+
+.pagina-perfil .logo-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+.pagina-perfil .logo-img {
+    height: 64px;
+    width: auto;
+    border-radius: 20%;
+    object-fit: cover;
+}
+
+.pagina-perfil .logo-texto {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--perfil-vinho);
+    letter-spacing: 1px;
+}
+
+.pagina-perfil nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.pagina-perfil nav a {
+    text-decoration: none;
+    color: var(--perfil-texto);
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition: color 0.25s ease;
+}
+
+.pagina-perfil nav a:hover {
+    color: #C97A63;
+}
+
+
+/* =========================================
+   CONTEÚDO PRINCIPAL
+   ========================================= */
+
+.pagina-perfil .perfil-conteudo {
+    position: relative;
+    z-index: 1;
+    padding: 25px 10px 55px;
+}
+
+
+/* =========================================
+   TÍTULO DA PÁGINA
+   ========================================= */
+
+.pagina-perfil .perfil-titulo {
+    margin-bottom: 35px;
+    text-align: center;
+}
+
+.pagina-perfil .perfil-etiqueta {
+    display: inline-block;
+    color: var(--perfil-vinho);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.pagina-perfil .perfil-titulo h1 {
+    margin: 10px 0;
+    color: var(--perfil-vinho);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+}
+
+.pagina-perfil .perfil-titulo p,
+.pagina-perfil .favoritos-titulo p {
+    margin: 0;
+    color: var(--perfil-texto);
+    font-size: 0.95rem;
+}
+
+
+/* =========================================
+   CARTÃO DE IDENTIFICAÇÃO DO USUÁRIO
+   ========================================= */
+
+.pagina-perfil .cartao-perfil {
+    position: relative;
+    display: grid;
+    grid-template-columns: 0.85fr 1.4fr;
+    gap: 30px;
+    width: 100%;
+    max-width: 850px;
+    min-height: 390px;
+    margin: 0 auto 70px;
+    padding: 28px;
+    background: var(--perfil-branco);
+    border: 2px solid rgba(110, 54, 59, 0.3);
+    border-radius: 24px;
+    box-shadow: 8px 10px 0 rgba(110, 54, 59, 0.12);
+    transform: rotate(-1deg);
+}
+
+.pagina-perfil .cartao-fundo {
+    position: absolute;
+    inset: 12px;
+    border: 1px dashed rgba(110, 54, 59, 0.35);
+    border-radius: 17px;
+    pointer-events: none;
+}
+
+.pagina-perfil .cartao-conteudo {
+    position: relative;
+    z-index: 1;
+    display: contents;
+}
+
+
+/* =========================================
+   FOTO E IDENTIFICAÇÃO
+   ========================================= */
+
+.pagina-perfil .perfil-identidade {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    background: var(--perfil-rosa);
+    border: 5px solid var(--perfil-branco);
+    outline: 1px solid rgba(110, 54, 59, 0.35);
+    border-radius: 12px;
+    text-align: center;
+    transform: rotate(-2deg);
+}
+
+.pagina-perfil .foto-perfil-moldura {
+    width: 100%;
+    max-width: 205px;
+    height: 210px;
+    margin-bottom: 15px;
+    padding: 7px;
+    background: var(--perfil-creme);
+    border: 2px solid var(--perfil-vinho);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.pagina-perfil .foto-perfil-moldura img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.pagina-perfil .foto-placeholder {
+    display: none;
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--perfil-vinho);
+    background: #F4DED9;
+}
+
+.pagina-perfil .foto-placeholder span {
+    font-size: 3rem;
+}
+
+.pagina-perfil .foto-placeholder small {
+    font-weight: 700;
+}
+
+.pagina-perfil .perfil-selo {
+    padding: 5px 14px;
+    color: var(--perfil-vinho);
+    background: var(--perfil-amarelo);
+    border: 1px solid var(--perfil-vinho);
+    border-radius: 30px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.pagina-perfil .perfil-identidade h2 {
+    margin: 12px 0 5px;
+    color: var(--perfil-vinho);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.55rem;
+}
+
+.pagina-perfil .perfil-frase {
+    margin: 5px 0;
+    color: var(--perfil-texto);
+    font-size: 0.85rem;
+    font-style: italic;
+}
+
+.pagina-perfil .perfil-assinatura {
+    margin-top: 15px;
+    color: var(--perfil-vinho);
+    font-family: 'Fraunces', serif;
+    font-size: 1rem;
+    font-style: italic;
+}
+
+
+/* =========================================
+   INFORMAÇÕES DO PERFIL
+   ========================================= */
+
+.pagina-perfil .perfil-informacoes {
+    align-self: center;
+    padding: 15px 10px;
+}
+
+.pagina-perfil .perfil-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.pagina-perfil .perfil-cabecalho h2 {
+    margin: 0;
+    color: var(--perfil-vinho);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.55rem;
+    text-align: center;
+}
+
+.pagina-perfil .perfil-estrela {
+    color: var(--perfil-amarelo);
+    font-size: 1.5rem;
+}
+
+.pagina-perfil .perfil-detalhe {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 10px;
+    padding: 12px 5px;
+    border-bottom: 2px dashed rgba(110, 54, 59, 0.3);
+}
+
+.pagina-perfil .perfil-detalhe span {
+    color: var(--perfil-salvia);
+    font-weight: 700;
+}
+
+.pagina-perfil .perfil-detalhe strong {
+    flex: 1;
+    color: var(--perfil-vinho);
+    font-family: 'Fraunces', serif;
+    font-size: 0.95rem;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   ESTATÍSTICAS DAS RECEITAS
+   (2 colunas: Favoritas e Suas receitas)
+   ========================================= */
+
+.pagina-perfil .perfil-estatisticas {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.pagina-perfil .perfil-estatisticas div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 13px 5px;
+    background: #F6E8D9;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.pagina-perfil .perfil-estatisticas strong {
+    color: var(--perfil-vinho);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+}
+
+.pagina-perfil .perfil-estatisticas span {
+    margin-top: 4px;
+    color: var(--perfil-texto);
+    font-size: 0.68rem;
+    font-weight: 700;
+}
+
+.pagina-perfil .perfil-recado {
+    margin-top: 20px;
+    color: var(--perfil-salvia);
+    font-family: 'Fraunces', serif;
+    font-size: 0.95rem;
+    font-style: italic;
+    text-align: center;
+}
+
+
+/* =========================================
+   ADESIVOS DECORATIVOS
+   ========================================= */
+
+.pagina-perfil .adesivo {
+    position: absolute;
+    z-index: 2;
+    line-height: 1;
+    pointer-events: none;
+}
+
+.pagina-perfil .adesivo-coracao {
+    top: -22px;
+    right: 24%;
+    color: var(--perfil-vinho);
+    font-size: 2.8rem;
+    transform: rotate(12deg);
+}
+
+.pagina-perfil .adesivo-estrela {
+    top: 35px;
+    left: -18px;
+    color: var(--perfil-salvia);
+    font-size: 2.5rem;
+}
+
+.pagina-perfil .adesivo-flor {
+    right: -18px;
+    bottom: 70px;
+    color: var(--perfil-amarelo);
+    font-size: 2.8rem;
+}
+
+.pagina-perfil .adesivo-brilho {
+    bottom: -22px;
+    left: 45%;
+    color: var(--perfil-rosa);
+    font-size: 2.8rem;
+}
+
+
+/* =========================================
+   SEÇÃO DE RECEITAS FAVORITAS
+   ========================================= */
+
+.pagina-perfil .favoritos-area {
+    padding-top: 15px;
+}
+
+.pagina-perfil .favoritos-titulo {
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.pagina-perfil .favoritos-titulo h2 {
+    margin: 8px 0;
+    color: var(--perfil-vinho);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.7rem, 4vw, 2.3rem);
+}
+
+
+/* =========================================
+   FILTROS DAS RECEITAS
+   ========================================= */
+
+.pagina-perfil .filtros-favoritos {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 28px;
+}
+
+.pagina-perfil .filtro-btn {
+    padding: 9px 20px;
+    color: var(--perfil-vinho);
+    background: var(--perfil-branco);
+    border: 1px solid rgba(110, 54, 59, 0.3);
+    border-radius: 30px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.pagina-perfil .filtro-btn:hover,
+.pagina-perfil .filtro-btn.ativo {
+    color: var(--perfil-branco);
+    background: var(--perfil-vinho);
+}
+
+
+/* =========================================
+   LISTA DE RECEITAS FAVORITAS
+   ========================================= */
+
+.pagina-perfil .lista-favoritos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 22px;
+}
+
+
+/* =========================================
+   CARDS DE FAVORITOS (gerados pelo script)
+   ========================================= */
+
+.pagina-perfil .favorito-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 20px;
+    background: var(--perfil-branco);
+    border: 1px solid rgba(110, 54, 59, 0.18);
+    border-radius: 17px;
+    box-shadow: 0 5px 15px rgba(74, 53, 49, 0.06);
+    transition: transform 0.25s ease;
+}
+
+.pagina-perfil .favorito-card:hover {
+    transform: translateY(-5px);
+}
+
+.pagina-perfil .favorito-categoria {
+    color: var(--perfil-salvia);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.pagina-perfil .favorito-card h3 {
+    color: var(--perfil-vinho);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+}
+
+.pagina-perfil .favorito-card ul {
+    margin: 4px 0 18px;
+    padding-left: 1.1rem;
+    font-size: 0.88rem;
+}
+
+
+/* =========================================
+   BOTÃO "ABRIR NO CADERNINHO"
+   ========================================= */
+
+.pagina-perfil .btn-caderninho {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    align-self: flex-start;
+    margin-top: auto;
+    padding: 10px 20px;
+    color: var(--perfil-creme);
+    background: var(--perfil-vinho);
+    border: 2px solid var(--perfil-vinho);
+    border-radius: 30px;
+    box-shadow: 3px 4px 0 rgba(110, 54, 59, 0.22);
+    font-family: 'Quicksand', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease,
+                background 0.2s ease, color 0.2s ease;
+}
+
+.pagina-perfil .btn-caderninho::before {
+    content: "✦";
+    color: var(--perfil-amarelo);
+    font-size: 0.8rem;
+}
+
+.pagina-perfil .btn-caderninho::after {
+    content: "→";
+    transition: transform 0.2s ease;
+}
+
+.pagina-perfil .btn-caderninho:hover {
+    color: var(--perfil-vinho);
+    background: var(--perfil-rosa);
+    transform: translate(-1px, -2px);
+    box-shadow: 4px 6px 0 rgba(110, 54, 59, 0.25);
+}
+
+.pagina-perfil .btn-caderninho:hover::after {
+    transform: translateX(4px);
+}
+
+.pagina-perfil .btn-caderninho:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 rgba(110, 54, 59, 0.25);
+}
+
+.pagina-perfil .btn-caderninho:focus-visible {
+    outline: 3px dashed var(--perfil-amarelo);
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   CARDS DE RECEITAS FAVORITAS (modelo antigo)
+   ========================================= */
+
+.pagina-perfil .receita-favorita {
+    overflow: hidden;
+    background: var(--perfil-branco);
+    border: 1px solid rgba(110, 54, 59, 0.18);
+    border-radius: 17px;
+    box-shadow: 0 5px 15px rgba(74, 53, 49, 0.06);
+    transition: transform 0.25s ease;
+}
+
+.pagina-perfil .receita-favorita:hover {
+    transform: translateY(-5px);
+}
+
+.pagina-perfil .receita-favorita img {
+    display: block;
+    width: 100%;
+    height: 155px;
+    object-fit: cover;
+    background: #F1E1D8;
+}
+
+.pagina-perfil .receita-favorita-conteudo {
+    padding: 15px;
+}
+
+.pagina-perfil .receita-favorita-categoria {
+    color: var(--perfil-salvia);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.pagina-perfil .receita-favorita h3 {
+    margin: 7px 0 12px;
+    color: var(--perfil-vinho);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+}
+
+.pagina-perfil .receita-favorita-acoes {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.pagina-perfil .receita-favorita-acoes a {
+    color: var(--perfil-vinho);
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.pagina-perfil .receita-favorita-acoes a:hover {
+    color: #C97A63;
+}
+
+.pagina-perfil .remover-favorito {
+    padding: 6px 10px;
+    color: var(--perfil-vinho);
+    background: var(--perfil-rosa);
+    border: none;
+    border-radius: 20px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+
+/* =========================================
+   MENSAGEM DE FAVORITOS VAZIOS
+   ========================================= */
+
+.pagina-perfil .favoritos-vazio {
+    grid-column: 1 / -1;
+    padding: 40px 20px;
+    background: var(--perfil-branco);
+    border: 1px dashed rgba(110, 54, 59, 0.35);
+    border-radius: 18px;
+    text-align: center;
+}
+
+.pagina-perfil .favoritos-vazio > span {
+    color: var(--perfil-rosa);
+    font-size: 3rem;
+}
+
+.pagina-perfil .favoritos-vazio h3 {
+    margin: 10px 0;
+    color: var(--perfil-vinho);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+}
+
+.pagina-perfil .favoritos-vazio p {
+    max-width: 430px;
+    margin: 0 auto 20px;
+    color: var(--perfil-texto);
+    font-size: 0.9rem;
+}
+
+
+/* =========================================
+   BOTÃO DE FAVORITAR NAS RECEITAS
+   ========================================= */
+
+.botao-favorito {
+    padding: 8px 15px;
+    color: #6E363B;
+    background: #FAF5EC;
+    border: 1px solid #6E363B;
+    border-radius: 25px;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.botao-favorito:hover,
+.botao-favorito.favoritado {
+    background: #EBC6C2;
+}
+
+
+/* =========================================
+   RODAPÉ
+   ========================================= */
+
+.pagina-perfil footer {
+    position: relative;
+    padding: 25px 15px;
+    border-top: 1px dashed rgba(110, 54, 59, 0.3);
+    text-align: center;
+}
+
+.pagina-perfil .rodape-conteudo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.pagina-perfil .etiqueta-cursiva {
+    color: var(--perfil-vinho);
+    font-family: 'Fraunces', serif;
+    font-size: 1rem;
+    font-style: italic;
+}
+
+.pagina-perfil .copyright {
+    margin: 0;
+    color: var(--perfil-texto);
+    font-size: 0.75rem;
+}
+
+
+/* =========================================
+   RESPONSIVIDADE — TABLETS E CELULARES
+   ========================================= */
+
+@media (max-width: 700px) {
+
+    /* Fundo e moldura */
+
+    .pagina-perfil {
+        padding: 12px 8px;
+    }
+
+    .pagina-perfil .moldura-principal {
+        width: 100%;
+        margin: 0 auto;
+        padding: 0;
+        border-radius: 18px;
+    }
+
+    /* Cabeçalho */
+
+    .pagina-perfil header {
+        flex-direction: column;
+        padding: 20px;
+        gap: 16px;
+    }
+
+    .pagina-perfil .logo-img {
+        height: 55px;
+        width: auto;
+    }
+
+    .pagina-perfil .logo-texto {
+        font-size: 1.7rem;
+    }
+
+    .pagina-perfil nav {
+        justify-content: center;
+        gap: 16px;
+    }
+
+    /* Conteúdo */
+
+    .pagina-perfil .perfil-conteudo {
+        padding: 20px 5px 35px;
+    }
+
+    /* Carteirinha */
+
+    .pagina-perfil .cartao-perfil {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 22px;
+        transform: none;
+    }
+
+    .pagina-perfil .perfil-identidade {
+        transform: none;
+    }
+
+    .pagina-perfil .perfil-informacoes {
+        padding: 10px 0;
+    }
+
+    .pagina-perfil .perfil-cabecalho h2 {
+        font-size: 1.35rem;
+    }
+
+    .pagina-perfil .adesivo-coracao {
+        right: 12%;
+    }
+
+    /* Estatísticas */
+
+    .pagina-perfil .perfil-estatisticas {
+        gap: 6px;
+    }
+
+    .pagina-perfil .perfil-estatisticas span {
+        font-size: 0.6rem;
+    }
+
+    /* Favoritos */
+
+    .pagina-perfil .lista-favoritos {
+        grid-template-columns: 1fr;
+    }
+
+    .pagina-perfil .filtros-favoritos {
+        gap: 7px;
+    }
+
+    .pagina-perfil .filtro-btn {
+        padding: 8px 13px;
+        font-size: 0.78rem;
+    }
+
+
+}
+
+    /* =========================================
+   BOTÃO "ABRIR NO CADERNINHO"
+   ========================================= */
+
+.pagina-perfil .favorito-card a,
+.pagina-perfil .favorito-card a:link,
+.pagina-perfil .favorito-card a:visited {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    align-self: flex-start;
+    margin-top: auto;
+    padding: 10px 20px;
+    color: var(--perfil-creme);
+    background: var(--perfil-vinho);
+    border: 2px solid var(--perfil-vinho);
+    border-radius: 30px;
+    box-shadow: 3px 4px 0 rgba(110, 54, 59, 0.22);
+    font-family: 'Quicksand', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-align: left;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease,
+                background 0.2s ease, color 0.2s ease;
+}
+
+.pagina-perfil .favorito-card a::before {
+    content: "✦";
+    color: var(--perfil-amarelo);
+    font-size: 0.8rem;
+}
+
+.pagina-perfil .favorito-card a::after {
+    content: "→";
+    transition: transform 0.2s ease;
+}
+
+.pagina-perfil .favorito-card a:hover {
+    color: var(--perfil-vinho);
+    background: var(--perfil-rosa);
+    transform: translate(-1px, -2px);
+    box-shadow: 4px 6px 0 rgba(110, 54, 59, 0.25);
+}
+
+.pagina-perfil .favorito-card a:hover::after {
+    transform: translateX(4px);
+}
+
+.pagina-perfil .favorito-card a:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 rgba(110, 54, 59, 0.25);
+}
+
+.pagina-perfil .favorito-card a:focus-visible {
+    outline: 3px dashed var(--perfil-amarelo);
+    outline-offset: 3px;
+}
