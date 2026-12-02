@@ -1,221 +1,373 @@
-# 🛒 API de Cadastro de Produtos
+# AMMA — Livro de Receitas
+## Mais que receitas, memórias em cada página.
 
-Este projeto consiste em uma API REST desenvolvida com Node.js, Express e MongoDB, com o objetivo de realizar operações CRUD (Create, Read, Update e Delete) em uma coleção de produtos.
+## Sobre o Projeto
+O AMMA é uma plataforma digital de receitas culinárias inspirada nos antigos livros de receitas das nossas avós.
+O nome AMMA significa "avó" em islandês e representa o carinho, as lembranças e as tradições que muitas vezes estão presentes nas receitas de família.
+A proposta é transformar a experiência de acessar receitas em algo diferente dos sites convencionais de culinária. Para isso, desenvolvemos uma identidade visual inspirada em livros antigos, com elementos vintage, cores aconchegantes e uma navegação que remete à experiência de folhear um livro físico.
+A plataforma foi pensada para permitir que os usuários descubram receitas, cadastrem suas próprias criações, adicionem fotografias dos pratos preparados e organizem suas receitas favoritas.
+O AMMA busca unir tecnologia e tradição, criando um espaço digital onde cada receita possa carregar uma história.
 
-A API permite cadastrar, listar, consultar, atualizar e excluir produtos armazenados em um banco de dados MongoDB.
+## 2. Objetivo do Projeto
+Desenvolver um sistema web completo, utilizando front-end, API REST e banco de dados MongoDB, que permita o gerenciamento de receitas culinárias.
+O sistema tem como objetivos:
+Disponibilizar receitas organizadas por categorias.
+Permitir o cadastro de novas receitas.
+Possibilitar a edição e exclusão de receitas.
+Permitir a organização de receitas favoritas.
+Disponibilizar um perfil para o usuário.
+Possibilitar a inclusão de fotografias das preparações.
+Criar uma interface interativa inspirada em um livro de receitas antigo.
 
-## 🚀 Tecnologias utilizadas
-Node.js: ambiente de execução JavaScript.
-Express: framework utilizado para criar o servidor e as rotas HTTP.
-MongoDB: banco de dados NoSQL utilizado para armazenar os produtos.
-MongoDB Driver: biblioteca responsável pela comunicação entre a aplicação e o banco de dados.
+## 3. Problema e Solução
+Muitas receitas ficam guardadas em cadernos, folhas soltas ou na memória das pessoas, dificultando sua organização e compartilhamento.
+O AMMA surge como uma alternativa digital para reunir essas receitas em um único lugar, permitindo que os usuários tenham seu próprio espaço para cadastrar, organizar e consultar suas criações culinárias.
+Além disso, sua proposta visual busca resgatar a sensação nostálgica dos antigos livros de receitas de família.
 
-### 📁 Estrutura do projeto
+## 4. Funcionalidades do Sistema
 
-```text
-projeto/
-│
-├── index.js             # Código principal da API
-├── anotacoes.md         # Anotações de desenvolvimento
-├── README.md            # Documentação do projeto
-├── .env                 # Variáveis de ambiente
-├── .gitignore           # Arquivos ignorados pelo Git
-├── package.json         # Configurações e dependências
-├── package-lock.json    # Registro das dependências
-│
-├── node_modules/        # Bibliotecas instaladas
-│
-├── image.png            # Imagem do teste POST
-├── image-1.png          # Imagem do teste PUT
-├── image-2.png          # Imagem do teste DELETE
-└── image-3.png          # Imagem do teste GET
-```
+### 4.1. Página Inicial
+A página inicial apresenta a identidade do AMMA e funciona como ponto de acesso às principais áreas da plataforma.
+Entre os elementos previstos estão:
+Apresentação do projeto.
+Receitas recomendadas.
+Vitrine de receitas.
+Acesso ao perfil do usuário.
+Acesso à área de receitas pessoais.
+Navegação entre as páginas.
 
-## ⚙️ Instalação e configuração
+### 4.2. Recomendações de Receitas
+Área destinada à apresentação de receitas disponíveis na plataforma.
+As receitas serão organizadas visualmente para facilitar a navegação e permitir que o usuário encontre diferentes opções culinárias.
+Categorias iniciais:
+Doces: bolos, tortas, pudins e sobremesas.
+Salgados: massas, lanches, tortas e pratos principais.
+Bebidas: sucos, vitaminas e outras bebidas.
 
-### 1. Inicializar o projeto
+### 4.3. Suas Receitas
+Essa área funciona como o caderno pessoal de receitas do usuário.
+Nela, será possível:
+Cadastrar novas receitas.
+Informar título, ingredientes e modo de preparo.
+Selecionar uma categoria.
+Adicionar fotografias das preparações.
+Consultar receitas cadastradas.
+Atualizar informações.
+Excluir receitas.
+Marcar receitas como favoritas.
+Filtrar receitas entre todas e favoritas.
 
-No terminal, execute:
+### 4.4. Perfil do Usuário
+Área destinada às informações pessoais e aos conteúdos relacionados à conta.
+A proposta é disponibilizar:
+Informações da conta, como nome e e-mail.
+Acesso às receitas pessoais.
+Visualização das receitas favoritas.
+Organização das preferências do usuário.
 
-```bash
-npm init -y
-```
+### 4.5. Favoritos
+O sistema contará com uma área para reunir as receitas que o usuário deseja guardar.
+Será possível adicionar e remover receitas dos favoritos e consultar posteriormente as receitas selecionadas.
 
-Esse comando cria o arquivo package.json, responsável por armazenar as configurações do projeto.
+### 4.6. Fotografias das Receitas
+Uma das funcionalidades planejadas é permitir que os usuários adicionem fotografias dos pratos preparados.
+A ideia é que cada receita possa ter um registro visual de como ficou após o preparo, tornando o livro mais pessoal e interativo.
 
-### 2. Instalar as dependências
-```bash
-npm install express mongodb
-```
+## 5. Identidade Visual
+A identidade visual do AMMA foi desenvolvida com inspiração nos antigos livros de receitas de família.
+O objetivo é transmitir nostalgia, aconchego e familiaridade por meio de uma interface que remete aos cadernos antigos de culinária.
+Paleta de Cores
+Cor 
+Código HEX 
+Aplicação
+Verde oliva 
+#9E9820 
+Elementos de destaque
+Laranja 
+#FC8A2D 
+Botões e detalhes
+Amarelo claro 
+#FCE9AB 
+Fundo das páginas
+Vermelho 
+#C42B34 
+Destaques e elementos decorativos
+Rosa 
+#DF4C74 
+Detalhes e identidade visual
+Rosa claro 
+#E8C8CF 
+Fundos complementares
+Amarelo dourado 
+#F3C979 
+Acabamentos e detalhes
+Conceito de Interface
+Estética vintage.
+Elementos inspirados em livros antigos.
+Tipografias com aparência editorial.
+Fotografias de receitas.
+Detalhes decorativos.
+Organização visual semelhante a um caderno de receitas.
+Navegação com simulação de páginas de um livro.
 
-Esse comando instala as bibliotecas necessárias para o funcionamento da API.
+## 6. Tecnologias Utilizadas
+Front-end
+Tecnologia 
+Utilização
+HTML5 
+Estruturação das páginas
+CSS3 
+Estilização e identidade visual
+JavaScript 
+Interatividade e funcionalidades
+Fetch API 
+Comunicação com o back-end
+Back-end
+Tecnologia 
+Utilização
+Node.js 
+Ambiente de execução JavaScript
+Express 
+Criação do servidor e das rotas da API
+MongoDB Driver 
+Comunicação com o banco de dados
+Banco de Dados
+MongoDB: banco de dados NoSQL utilizado para armazenar as informações das receitas.
+Ferramentas
+Visual Studio Code.
+Git e GitHub.
+Thunder Client.
+MongoDB.
+Google Stitch — planejamento e prototipação da interface.
+Render — possibilidade de hospedagem da aplicação.
 
-### 3. Configurar a conexão com o MongoDB
+## 7. Arquitetura do Sistema
+O AMMA utiliza uma arquitetura baseada em API REST, dividindo a aplicação em três partes principais:
+Front-end
+Responsável pela interface visual e interação com o usuário. Foi desenvolvido com HTML, CSS e JavaScript.
 
-O projeto utiliza uma variável de ambiente chamada MONGO_URI para armazenar a string de conexão com o banco de dados.
+### 2. Back-end
+Responsável por receber as requisições HTTP, processar as informações e realizar as operações no banco de dados. Foi desenvolvido utilizando Node.js e Express.
 
-Configure essa variável antes de iniciar a aplicação:
+### 3. Banco de Dados
+Responsável pelo armazenamento das informações. Utilizamos o MongoDB, que organiza os dados em documentos dentro de coleções.
+Comunicação entre as partes
+O funcionamento segue este fluxo:
+O usuário realiza uma ação pela interface.
+O JavaScript envia uma requisição utilizando Fetch.
+A API recebe e processa a requisição.
+O back-end realiza a operação necessária no MongoDB.
+A API retorna uma resposta em formato JSON.
+O front-end apresenta o resultado ao usuário.
+Banco de Dados MongoDB
+O banco de dados utilizado pelo projeto é o MongoDB, um banco de dados NoSQL orientado a documentos.
+O banco utilizado na implementação atual possui o nome amma e a coleção receitas.
+Estrutura atual da coleção receitas
+Os documentos de receitas utilizam os seguintes campos:
+Campo 
+Tipo 
+Descrição
+_id 
+ObjectId 
+Identificador da receita
+titulo 
+String 
+Nome da receita
+categoria 
+String 
+Categoria da receita
+ingredientes 
+Array 
+Lista de ingredientes
+modoPreparo 
+String 
+Instruções de preparo
+favorita 
+Boolean 
+Indica se a receita está favoritada
+O MongoDB gera automaticamente o identificador _id quando um documento é cadastrado.
+Estrutura futura
+Conforme a evolução do projeto, poderão ser adicionadas novas coleções para organizar:
+Usuários.
+Categorias personalizadas.
+Favoritos associados aos usuários.
+Informações adicionais das receitas.
+Referências para fotografias.
+Essa estrutura será definida conforme a implementação das novas funcionalidades.
 
-```bash
-MONGO_URI="sua_string_de_conexao"
-```
+## 9. Operações CRUD
+O AMMA utiliza as operações CRUD para realizar o gerenciamento das receitas.
+Operação 
+Método HTTP 
+Descrição
+Create 
+POST 
+Cadastrar uma receita
+Read 
+GET 
+Consultar receitas
+Update 
+PUT 
+Atualizar informações
+Delete 
+DELETE 
+Excluir uma receita
 
-No código, a conexão é realizada por meio de:
-
-```javascript
-const client = new MongoClient(process.env.MONGO_URI);
-```
-
-O banco de dados utilizado é loja e a coleção é produtos.
-
-### 4. Executar o projeto
-```bash
-node index.js
-```
-
-Após a conexão bem-sucedida com o MongoDB, o servidor será iniciado na porta 3000.
-
-Mensagem esperada no terminal:
-
-```text
-Conexão realizada com sucesso
-API RODANDO NA PORTA 3000
-```
-## 📌 Endpoints da API
-
-A API disponibiliza cinco rotas para manipulação dos produtos.
-
-Método HTTP	Rota	Funcionalidade
-POST	/produtos	Cadastrar um produto
-GET	/produtos	Listar todos os produtos
-GET	/produtos/:id	Buscar um produto específico
-PUT	/produtos/:id	Atualizar um produto
-DELETE	/produtos/:id	Excluir um produto
-
-### 1. POST – Cadastrar produto
-
-Rota: POST /produtos
-
-Responsável por cadastrar um novo produto no banco de dados.
-
-O corpo da requisição deve conter os dados do produto em formato JSON.
-
-Exemplo:
-
-```json
-{
-  "nome": "Celular",
-  "preço": 4000,
-  "categoria":"eletrônicos"
-}
-```
-
-O método insertOne() é utilizado para inserir o novo documento na coleção.
-
-Resposta: código HTTP 201 (Created).
-
-### 2. GET – Listar produtos
-
-Rota: GET /produtos
-
-Retorna todos os produtos cadastrados na coleção.
-
-O método find() busca os documentos e toArray() transforma os resultados em um array.
-
-Resposta: lista de produtos em formato JSON.
-
-### 3. GET – Buscar produto por ID
-
-Rota: GET /produtos/:id
-
-Permite consultar um produto específico utilizando seu identificador (_id) do MongoDB.
-
-Exemplo:
-
-```text
-GET http://localhost:3000/produtos/ID_DO_PRODUTO
-```
-
-O método findOne() realiza a busca pelo identificador, utilizando ObjectId para converter o ID recebido pela URL.
-
-### 4. PUT – Atualizar produto
-
-Rota: PUT /produtos/:id
-
-Responsável por atualizar as informações de um produto já cadastrado.
-
-Exemplo de corpo da requisição:
-
-```json
-{
-  "preco": 3500,
-  "categoria":"eletrônicos"
-}
-```
-
-O método updateOne() localiza o produto pelo ID e utiliza $set para atualizar os campos enviados.
-
-### 5. DELETE – Excluir produto
-
-Rota: DELETE /produtos/:id
-
-Responsável por excluir um produto da coleção utilizando seu identificador.
-
-O método deleteOne() realiza a exclusão do documento correspondente ao ID informado.
-
-## 🧪 Testando a API
-
-Os métodos HTTP podem ser testados utilizando ferramentas como Postman ou Insomnia.
-
-Utilize o endereço base:
-
-```text
+## 10. Rotas da API
+A API disponibiliza cinco rotas principais para gerenciamento das receitas.
+Endereço base:
 http://localhost:3000
-```
+Método 
+Rota 
+Funcionalidade
+POST 
+/receitas 
+Cadastrar receita
+GET 
+/receitas 
+Listar todas as receitas
+GET 
+/receitas/:id 
+Buscar receita por ID
+PUT 
+/receitas/:id 
+Atualizar receita
+DELETE 
+/receitas/:id 
+Excluir receita
 
-Exemplos de requisições:
+### 10.1. POST — Cadastrar receita
+Rota: POST /receitas
+Responsável por cadastrar uma nova receita na coleção do MongoDB.
+Exemplo de corpo da requisição:
+{
+  "titulo": "Bolo de Chocolate",
+  "categoria": "Doces",
+  "ingredientes": [
+    "2 xícaras de farinha",
+    "1 xícara de açúcar",
+    "1 xícara de chocolate"
+  ],
+  "modoPreparo": "Misture os ingredientes e leve ao forno."
+}
+A API verifica se os campos obrigatórios foram preenchidos e se a categoria corresponde a uma das opções permitidas.
+O método insertOne() realiza a inserção do documento.
+Resposta esperada: HTTP 201 (Created).
 
-GET http://localhost:3000/produtos
+### 10.2. GET — Listar receitas
+Rota: GET /receitas
+Responsável por retornar todas as receitas cadastradas.
+São utilizados os métodos find() e toArray() para consultar os documentos e retornar os resultados em formato de lista.
 
-POST http://localhost:3000/produtos
+### 10.3. GET — Buscar receita por ID
+Rota: GET /receitas/:id
+Permite consultar uma receita específica utilizando seu identificador do MongoDB.
+A API utiliza ObjectId e findOne() para localizar o documento.
+Também realiza validações para identificar IDs inválidos ou receitas inexistentes.
 
-PUT http://localhost:3000/produtos/ID_DO_PRODUTO
+### 10.4. PUT — Atualizar receita
+Rota: PUT /receitas/:id
+Responsável por atualizar as informações de uma receita já cadastrada.
+Podem ser atualizados os campos:
+Título.
+Categoria.
+Ingredientes.
+Modo de preparo.
+Estado de favorito.
+O método updateOne() realiza a atualização utilizando $set.
 
-DELETE http://localhost:3000/produtos/ID_DO_PRODUTO
+### 10.5. DELETE — Excluir receita
+Rota: DELETE /receitas/:id
+Responsável por excluir uma receita utilizando seu identificador.
+O método deleteOne() realiza a exclusão do documento correspondente.
+A API também verifica se o ID é válido e se a receita realmente existe.
 
-### Exemplos visuais dos testes
 
-GET – Listagem de produtos
+## 11. Estrutura do Projeto
+A estrutura do repositório está organizada da seguinte maneira:
+projeto-amma/
+│
+├── amma.html
+├── index.js
+├── formulario.js
+├── style.css
+├── package.json
+├── package-lock.json
+└── README.md
+Cada arquivo possui uma responsabilidade dentro da aplicação:
+Arquivo 
+Responsabilidade
+amma.html 
+Estrutura da interface principal
+index.js 
+Servidor e rotas da API
+formulario.js 
+Funcionalidades relacionadas ao formulário
+style.css 
+Estilização da interface
+package.json 
+Configurações e dependências do projeto
+package-lock.json 
+Registro das versões das dependências
+README.md 
+Documentação do projeto
 
-![alt text](image-3.png)
+## 12. Como Executar o Projeto
+Pré-requisitos
+Antes de executar o projeto, é necessário ter instalado:
+Node.js.
+npm.
+MongoDB.
+Visual Studio Code.
+Clonar o repositório
+git clone URL_DO_REPOSITORIO
+2. Acessar a pasta do projeto
+cd projeto-amma
+3. Instalar as dependências
+npm install
+4. Configurar o banco de dados
+Verifique se o MongoDB está em execução e configure a conexão utilizada pela aplicação.
+Caso o projeto utilize variáveis de ambiente, configure o arquivo .env conforme as necessidades do código.
+5. Iniciar o servidor
+node index.js
+Após iniciar o servidor, a API poderá ser acessada pelo endereço:
+http://localhost:3000
+6. Abrir o front-end
+Abra o arquivo amma.html no navegador ou utilize a extensão Live Server do Visual Studio Code.
 
-POST – Cadastro de produto
+## 13. Testes da API
+As rotas da API podem ser testadas utilizando o Thunder Client ou Postman.
+Os principais testes envolvem:
+Cadastro de receitas.
+Listagem de receitas.
+Busca de receitas por ID.
+Atualização de receitas.
+Exclusão de receitas.
+Validação de campos obrigatórios.
+Verificação de IDs inválidos.
+Consulta de registros inexistentes.
+Comunicação entre a API e o MongoDB.
+Esses testes permitem verificar se as operações estão funcionando corretamente e se os dados estão sendo armazenados e consultados no banco de dados.
 
-![alt text](image.png)
 
-PUT – Atualização de produto
+## 14. Publicação e Versionamento
+O projeto será versionado utilizando Git e disponibilizado no GitHub.
+O repositório conterá os arquivos necessários para compreender e executar o sistema.
+O arquivo .env, por conter informações sensíveis, não deverá ser enviado ao GitHub.
+O projeto também poderá ser publicado utilizando serviços de hospedagem, como o Render, para disponibilizar a API online.
 
-![alt text](image-1.png)
+## 15. Considerações Finais
+O AMMA é um projeto que busca unir desenvolvimento de sistemas, criatividade e tradição.
+Através de uma plataforma digital, queremos proporcionar aos usuários uma experiência diferente para descobrir, cadastrar e compartilhar receitas.
+A proposta vai além de criar um simples site de culinária: queremos construir um livro digital onde cada receita tenha seu espaço, cada fotografia registre uma experiência e cada página represente uma nova descoberta.
+AMMA — Mais que receitas, memórias em cada página.
 
-DELETE – Exclusão de produto
 
-![alt text](image-2.png)
-
-## 📚 Conceitos aplicados
-
-Durante o desenvolvimento deste projeto, foram praticados os seguintes conceitos:
-
-Criação de servidores utilizando Express.
-Criação de rotas e métodos HTTP.
-Manipulação de requisições e respostas com req e res.
-Utilização de funções assíncronas com async/await.
-Conexão de uma aplicação Node.js com MongoDB.
-Operações CRUD em banco de dados.
-Utilização de identificadores ObjectId.
-Recebimento e envio de dados no formato JSON.
-
-## 🎯 Objetivo do projeto
-
-O projeto foi desenvolvido com o objetivo de praticar a criação de uma API REST utilizando Node.js, Express e MongoDB, compreendendo na prática como funciona a comunicação entre uma aplicação backend e um banco de dados.
-
-Desenvolvido para fins de estudo e aprendizado.
+## 16. Informações Acadêmicas
+Projeto: AMMA — Livro de Receitas
+Unidade Curricular: Banco de Dados
+Curso: Técnico em Desenvolvimento de Sistemas
+Docente: Prof. Platini
+Tipo de projeto: Projeto Integrador — Situação de Aprendizagem
+Arquitetura: API REST com Node.js, Express e MongoDB
+Equipe: Ana Vitoria, Camile, Débora
